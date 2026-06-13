@@ -112,7 +112,7 @@ class Matchmaking(commands.Cog):
                     ephemeral=True
                 )
                 return
-            
+            player_region = player.region
             # Desactivar búsquedas anteriores del mismo usuario
             session.query(LFGPost).filter_by(
                 player_discord_id=str(interaction.user.id),
@@ -144,7 +144,7 @@ class Matchmaking(commands.Cog):
         if rango_minimo:
             embed.add_field(name="📊 Rango Mínimo", value=rango_minimo, inline=True)
         
-        embed.add_field(name="🌎 Región", value=player.region, inline=True)
+        embed.add_field(name="🌎 Región", value=player_region, inline=True)
         embed.add_field(name="⏰ Expira en", value="2 horas", inline=True)
         embed.set_thumbnail(url=interaction.user.display_avatar.url)
         embed.set_footer(text="Reacciona con ✋ para unirte")

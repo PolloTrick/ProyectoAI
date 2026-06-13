@@ -59,22 +59,31 @@ class Stats(commands.Cog):
             ).first()
             
             if not stats:
-                stats = GameStats(player_id=player.id, game=juego)
-                session.add(stats)
+              stats = GameStats(
+        player_id=player.id,
+        game=juego,
+        matches_played=0,
+        wins=0,
+        losses=0,
+        kills=0,
+        deaths=0,
+        assists=0
+    )
+            session.add(stats)
             
             # Actualizar estadísticas
-            stats.matches_played += 1
-            stats.kills += kills
-            stats.deaths += deaths
-            stats.assists += assists
+            stats.matches_played = (stats.matches_played or 0) + 1
+            stats.kills = (stats.kills or 0) + kills
+            stats.deaths = (stats.deaths or 0) + deaths
+            stats.assists = (stats.assists or 0) + assists
             stats.last_updated = datetime.utcnow()
             
             if resultado == "win":
-                stats.wins += 1
+                stats.wins = (stats.wins or 0) + 1
                 result_text = "🏆 Victoria"
                 color = discord.Color.green()
             else:
-                stats.losses += 1
+                stats.losses = (stats.losses or 0) + 1
                 result_text = "💀 Derrota"
                 color = discord.Color.red()
             
